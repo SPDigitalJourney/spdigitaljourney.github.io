@@ -1,0 +1,4 @@
+<!-- SPDigitalJourney AI Assistant - Paste on EVERY HTML page, just before </body> -->
+<script src="sp-ai-assistant.js"></script>
+<!-- That's it. AI button appears bottom-right on that page. -->
+<!-- Pages to add it to: index.html, calculator.html, local-ranking-calculator.html, training.html, and any other page -->
