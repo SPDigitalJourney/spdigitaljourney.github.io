@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rate Card Calculator | SPDigitalJourney</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef2f8;color:#111}
+header{background:#0A1F44;color:#fff;padding:22px 16px;text-align:center;border-bottom:4px solid #C9A227}
+header h1{margin:0;font-size:30px}header p{margin:4px 0;color:#C9A227;font-weight:bold}
+header small{color:#fff}nav{margin-top:10px}nav a{color:#fff;background:#12306B;padding:8px 14px;border-radius:20px;text-decoration:none;margin:4px;display:inline-block;font-size:14px}nav a.gold{background:#C9A227;color:#111;font-weight:bold}
+.wrap{max-width:1080px;margin:16px auto;padding:0 12px}.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h2{color:#0A1F44;margin:0 0 10px}h3{background:#12306B;color:#fff;padding:8px 10px;border-radius:6px;border-left:5px solid #C9A227}
+label{font-size:13px;font-weight:bold;color:#555}input,select{width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccd6ea;border-radius:8px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.row{display:flex;gap:10px;align-items:center;padding:9px 6px;border-bottom:1px solid #eef2f8}.row b{flex:1}.row small{color:#666;display:block}
+.qty{width:70px!important;margin:0}.price{width:110px;text-align:right;font-weight:bold;color:#0A1F44}
+.tot{display:flex;justify-content:space-between;padding:7px 0}.tot.big{font-size:20px;font-weight:bold;color:#0A1F44;border-top:2px solid #C9A227}
+.pay{display:flex;gap:10px}.pay label{flex:1;text-align:center;border:2px solid #ccd6ea;border-radius:10px;padding:12px;cursor:pointer}.pay input{width:auto}
+.pay label.active{border-color:#C9A227;background:#FFF4CC}
+button{border:0;padding:13px 16px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;width:100%;margin-top:8px}
+.wa{background:#25D366;color:#fff}.em{background:#0A1F44;color:#fff}.copy{background:#C9A227}.clear{background:#eee}
+pre{white-space:pre-wrap;background:#f7f8fc;padding:12px;border-radius:8px;font-size:14px;line-height:1.5}
+footer{text-align:center;color:#666;font-size:12px;padding:10px}
+</style></head><body>
+<header><h1>SPDigitalJourney</h1><p>DIGITAL ECOSYSTEM SPECIALIST • MSME UDYAM CERTIFIED</p><small>Achit Nagar, Soladevanahalli, Bengaluru 560107 • WhatsApp: +91 77993 45794 • Call: +91 77994 23794 • www.spdigitaljourney.com</small>
+<nav><a href="index.html">← Back to Main Website</a><a href="training.html">Training</a><a class="gold" href="https://wa.me/917799345794?text=Hi%20SPDigitalJourney%2C%20I%20want%20a%20FREE%20Google%20Audit">WhatsApp Us</a></nav></header>
+<div class="wrap">
+<div class="card"><h2>Rate Card Calculator 2027</h2><p>Tick services. Total calculates automatically.</p>
+<div class="grid"><div><label>Business Name</label><input id="biz" placeholder="Business Name"></div><div><label>Owner Name</label><input id="owner" placeholder="Owner Name"></div><div><label>Phone / WhatsApp</label><input id="phone" placeholder="10-digit WhatsApp number"></div><div><label>Email</label><input id="email" placeholder="customer@email.com"></div><div><label>Location / City</label><input id="loc" placeholder="Location"></div><div><label>Date</label><input id="date" type="date"></div></div></div>
+<div class="card" id="services"></div>
+<div class="card"><h2>Payment</h2><div class="pay">
+<label id="lNow"><input type="radio" name="pay" value="Pay Now" checked onchange="setPay()"> Pay Now</label>
+<label id="lLater"><input type="radio" name="pay" value="Pay Later" onchange="setPay()"> Pay Later</label></div>
+<div id="dueWrap" style="display:none"><label>Due Date (Pay Later)</label><input id="due" type="date"></div>
+<div class="grid"><div><label>Discount (Rs)</label><input id="disc" type="number" value="0" oninput="calc()"></div><div><label>Advance Paid (Rs)</label><input id="adv" type="number" value="0" oninput="calc()"></div><div><label>Payment Mode</label><select id="mode"><option>UPI</option><option>Cash</option><option>Bank Transfer</option></select></div></div>
+<div id="totals"></div><p id="payNote" style="font-weight:bold;color:#0A1F44"></p></div>
+<div class="card"><h2>Quote Message Preview</h2><pre id="msg"></pre>
+<button class="wa" onclick="sendWA()">Send via WhatsApp</button>
+<button class="em" onclick="sendEmail()">Send via Email</button>
+<button class="copy" onclick="copyMsg()">Copy Message</button>
+<button class="clear" onclick="resetAll()">Clear All</button>
+<p style="font-size:13px;color:#666">Send via WhatsApp uses customer's number from form. If blank, WhatsApp will ask you to pick a contact.</p></div>
+</div><footer>SPDigitalJourney • Achit Nagar, Soladevanahalli, Bengaluru 560107 • Independent provider. Not affiliated with Google LLC.<br><a href="index.html">← Back to Main Website</a> | <a href="https://spdigitaljourney.com/">spdigitaljourney.com</a></footer>
+<script>
+const groups=[
+["01 to 09 - PROFILE SETUP - ONE-TIME",[["Google ID New Setup",3500,"Complete GMB Setup"],["Google ID Correction",1999,"Phone, PIN, WhatsApp Correction"],["Google Services & Digital Catalogue",1500,"Services + Products Catalogue"],["WhatsApp Business Profile",2499,"Profile + Catalogue + Greeting"],["Facebook & Instagram ID Creation",1500,"New ID + WhatsApp Auto-Connect"],["YouTube Business Profile",1499,"ID + Social / GBP Connect"],["ChatGPT Business Profile Setup",2999,"AI Discovery Setup"],["Bing Places for Business",999,"From Rs 999 - Bing + Copilot"],["LinkedIn Profile & Business Page",1999,"From Rs 1999 - Profile + Page"]]],
+["GOOGLE 360 DEGREE VIRTUAL TOUR - ONE-TIME",[["360 Tour - Basic",2999,"Small Store"],["360 Tour - Medium",4999,"Medium Store"],["360 Tour - Premium - POPULAR",9999,"Large Store"],["360 Tour - Deluxe",14999,"Multi-store / 2 Floors"]]],
+["WEBSITE - ADS - TRAINING - SUPPORT - MAINTENANCE",[["GBP + Local SEO AI Website",9999,"From Rs 9999 - Domain Included"],["Google Ads",400,"Rs 400/day - Qty = Days"],["Training & Guidance",999,"From Rs 999/hr - Qty = Hours"],["Tech Support",499,"From Rs 499"],["Monthly GMB Maintenance",999,"From Rs 999/month - Qty = Months"]]]];
+let items=[]; groups.forEach(g=>g[1].forEach(s=>items.push({name:s[0],price:s[1],desc:s[2],checked:false,qty:1})));
+const svc=document.getElementById('services');
+groups.forEach(g=>{svc.innerHTML+=`<h3>${g[0]}</h3>`; g[1].forEach(s=>{let i=items.findIndex(x=>x.name===s[0]); svc.innerHTML+=`<div class="row"><input type="checkbox" style="width:20px" onchange="toggle(${i},this.checked)"><b>${s[0]}<small>${s[2]}</small></b><input class="qty" type="number" min="1" value="1" onchange="setQty(${i},this.value)"> <span class="price">Rs ${s[1].toLocaleString('en-IN')}</span></div>`})});
+document.getElementById('date').valueAsDate=new Date(); let d=new Date(); d.setDate(d.getDate()+7); document.getElementById('due').valueAsDate=d;
+function toggle(i,v){items[i].checked=v;calc()} function setQty(i,v){items[i].qty=parseInt(v)||1;calc()}
+function setPay(){let later=document.querySelector('input[name=pay]:checked').value==='Pay Later';document.getElementById('dueWrap').style.display=later?'block':'none';document.getElementById('lNow').classList.toggle('active',!later);document.getElementById('lLater').classList.toggle('active',later);let tot=calcTotal();if(!later)document.getElementById('adv').value=tot;else document.getElementById('adv').value=0;calc()}
+function calcTotal(){let s=0;items.forEach(x=>{if(x.checked)s+=x.price*x.qty});return s}
+function calc(){let sub=calcTotal();let disc=parseInt(document.getElementById('disc').value)||0;let tot=Math.max(0,sub-disc);let adv=parseInt(document.getElementById('adv').value)||0;let bal=Math.max(0,tot-adv);let pay=document.querySelector('input[name=pay]:checked').value;let due=document.getElementById('due').value;
+let sel=items.filter(x=>x.checked);let list=sel.length?sel.map(x=>`• ${x.name} x${x.qty} - Rs ${(x.price*x.qty).toLocaleString('en-IN')}`).join('\n'):'No service selected yet';
+document.getElementById('totals').innerHTML=`<div class="tot"><span>Sub Total</span><b>Rs ${sub.toLocaleString('en-IN')}</b></div><div class="tot"><span>Discount</span><b>Rs ${disc.toLocaleString('en-IN')}</b></div><div class="tot big"><span>Total Agreed</span><span>Rs ${tot.toLocaleString('en-IN')}</span></div><div class="tot"><span>Advance</span><b>Rs ${adv.toLocaleString('en-IN')}</b></div><div class="tot big"><span>Balance Due</span><span>Rs ${bal.toLocaleString('en-IN')}</span></div>`;
+document.getElementById('payNote').innerText=pay==='Pay Later'?`Pay Later - Balance Rs ${bal.toLocaleString('en-IN')} due by ${due}`:`Pay Now - Balance Rs ${bal.toLocaleString('en-IN')}`;
+let biz=document.getElementById('biz').value||'[Business Name]';let name=document.getElementById('owner').value||'[Name]';
+let m=`Namaste ${name}, Welcome to SPDigitalJourney\n\nQuote for ${biz}:\n${list}\n\nSub Total: Rs ${sub.toLocaleString('en-IN')}\nDiscount: Rs ${disc.toLocaleString('en-IN')}\nTotal Agreed: Rs ${tot.toLocaleString('en-IN')}\nAdvance: Rs ${adv.toLocaleString('en-IN')}\nBalance Due: Rs ${bal.toLocaleString('en-IN')}\nPayment: ${pay}${pay==='Pay Later'?` | Due Date: ${due}`:''} | Mode: ${document.getElementById('mode').value}\n\nPlease confirm YES to proceed.\nSPDigitalJourney | WhatsApp: +91 77993 45794 | www.spdigitaljourney.com`;
+document.getElementById('msg').innerText=m;return tot}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));calc();
+function phoneNum(){let p=document.getElementById('phone').value.replace(/\D/g,'');if(p.length===10)p='91'+p;if(p.length===12&&p.startsWith('91'))return p;return ''}
+function sendWA(){let n=phoneNum();let txt=encodeURIComponent(document.getElementById('msg').innerText);window.open(n?`https://wa.me/${n}?text=${txt}`:`https://wa.me/?text=${txt}`,'_blank')}
+function sendEmail(){let em=document.getElementById('email').value;let biz=document.getElementById('biz').value||'Business';let sub=`SPDigitalJourney Quote - ${biz}`;window.location.href=`mailto:${em}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(document.getElementById('msg').innerText)}`}
+function copyMsg(){navigator.clipboard.writeText(document.getElementById('msg').innerText);alert('Message copied')}
+function resetAll(){items.forEach(x=>x.checked=false);document.querySelectorAll('#services input[type=checkbox]').forEach(c=>c.checked=false);document.getElementById('disc').value=0;document.getElementById('adv').value=0;calc()}
+</script></body></html>
