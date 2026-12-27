@@ -278,5 +278,6 @@
       if(form){form.addEventListener('submit',function(event){event.preventDefault();if(!form.reportValidity())return;var data=new FormData(form);var lines=['Hello SPDigitalJourney, I would like to discuss local visibility support.','','Name: '+data.get('name'),'Business: '+data.get('business'),'WhatsApp: '+data.get('phone'),'City/area: '+(data.get('city')||'Not provided'),'Google Business Profile URL: '+(data.get('profile')||'Not provided'),'Help needed: '+data.get('need'),'Details: '+(data.get('message')||'Not provided'),'','I have reviewed the details and would like to discuss next steps.'];var url='https://wa.me/917799345794?text='+encodeURIComponent(lines.join('\n'));window.open(url,'_blank','noopener,noreferrer');var status=document.getElementById('formStatus');if(status)status.textContent='WhatsApp opened with your draft message. Please review it and press Send there to submit your enquiry.';});}
     })();
   </script>
+<script src="sp-ai-assistant.js"></script>
 </body>
 </html>

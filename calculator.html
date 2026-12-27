@@ -64,4 +64,5 @@ function sendWA(){let n=phoneNum();let txt=encodeURIComponent(document.getElemen
 function sendEmail(){let em=document.getElementById('email').value;let biz=document.getElementById('biz').value||'Business';let sub=`SPDigitalJourney Quote - ${biz}`;window.location.href=`mailto:${em}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(document.getElementById('msg').innerText)}`}
 function copyMsg(){navigator.clipboard.writeText(document.getElementById('msg').innerText);alert('Message copied')}
 function resetAll(){items.forEach(x=>x.checked=false);document.querySelectorAll('#services input[type=checkbox]').forEach(c=>c.checked=false);document.getElementById('disc').value=0;document.getElementById('adv').value=0;calc()}
-</script></body></html>
+</script><script src="sp-ai-assistant.js"></script>
+</body></html>

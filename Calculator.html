@@ -103,4 +103,5 @@ function addMsg(txt,who){let d=document.createElement('div');d.className=who;d.i
 function sendAI(){let q=document.getElementById('aiQ').value.trim();if(!q)return;addMsg(q,'ai-user');document.getElementById('aiQ').value='';setTimeout(()=>addMsg(aiAnswer(q),'ai-bot'),300)}
 function askAI(q){document.getElementById('aiQ').value=q;sendAI()}
 
-</script></body></html>
+</script><script src="sp-ai-assistant.js"></script>
+</body></html>
