@@ -19,7 +19,13 @@ button{border:0;padding:13px 16px;border-radius:10px;font-size:15px;font-weight:
 .wa{background:#25D366;color:#fff}.em{background:#0A1F44;color:#fff}.copy{background:#C9A227}.clear{background:#eee}
 pre{white-space:pre-wrap;background:#f7f8fc;padding:12px;border-radius:8px;font-size:14px;line-height:1.5}
 footer{text-align:center;color:#666;font-size:12px;padding:10px}
-</style><link rel="stylesheet" href="site-theme.css"></head><body>
+
+@media print{header nav,button,.no-print{display:none!important}.card{box-shadow:none;border:1px solid #ccc}body{background:#fff}}
+.ai-box{border:2px solid #0A1F44;border-radius:12px;padding:12px;background:#f7f8fc}
+.ai-msgs{max-height:220px;overflow:auto;background:#fff;border:1px solid #ccd6ea;border-radius:8px;padding:10px;margin-bottom:8px;font-size:14px;line-height:1.5}
+.ai-msgs div{margin-bottom:8px}.ai-user{text-align:right;color:#0A1F44;font-weight:bold}.ai-bot{color:#111}
+.chip{display:inline-block;background:#FFF4CC;border:1px solid #C9A227;padding:6px 10px;border-radius:20px;margin:3px;cursor:pointer;font-size:13px}
+</style></head><body>
 <header><h1>SPDigitalJourney</h1><p>DIGITAL ECOSYSTEM SPECIALIST • MSME UDYAM CERTIFIED</p><small>Achit Nagar, Soladevanahalli, Bengaluru 560107 • WhatsApp: +91 77993 45794 • Call: +91 77994 23794 • www.spdigitaljourney.com</small>
 <nav><a href="index.html">← Back to Main Website</a><a href="training.html">Training</a><a class="gold" href="https://wa.me/917799345794?text=Hi%20SPDigitalJourney%2C%20I%20want%20a%20FREE%20Google%20Audit">WhatsApp Us</a></nav></header>
 <div class="wrap">
@@ -35,10 +41,22 @@ footer{text-align:center;color:#666;font-size:12px;padding:10px}
 <div class="card"><h2>Quote Message Preview</h2><pre id="msg"></pre>
 <button class="wa" onclick="sendWA()">Send via WhatsApp</button>
 <button class="em" onclick="sendEmail()">Send via Email</button>
+<button style="background:#0A1F44;color:#fff" onclick="window.print()">Download as PDF</button>
 <button class="copy" onclick="copyMsg()">Copy Message</button>
 <button class="clear" onclick="resetAll()">Clear All</button>
 <p style="font-size:13px;color:#666">Send via WhatsApp uses customer's number from form. If blank, WhatsApp will ask you to pick a contact.</p></div>
-</div><footer>SPDigitalJourney • Achit Nagar, Soladevanahalli, Bengaluru 560107 • Independent provider. Not affiliated with Google LLC.<br><a href="index.html">← Back to Main Website</a> | <a href="https://spdigitaljourney.com/">spdigitaljourney.com</a></footer>
+</div>
+<div class="card"><h2>🤖 AI Assistant — Ask About Price / Service</h2>
+<div class="ai-box">
+<div class="ai-msgs" id="aiMsgs"><div class="ai-bot"><b>AI Assistant:</b> Hi! I can see your selected services and total. Ask me — e.g. "Which service should I take first?" or "How much for Correction + WhatsApp?"</div></div>
+<div><span class="chip" onclick="askAI('Which service should I take first?')">Which service first?</span><span class="chip" onclick="askAI('How much will it cost?')">How much will it cost?</span><span class="chip" onclick="askAI('What is Pay Later?')">What is Pay Later?</span><span class="chip" onclick="askAI('What is 360 Tour?')">What is 360 Tour?</span><span class="chip" onclick="askAI('What is Maintenance?')">What is Maintenance?</span></div>
+<div style="display:flex;gap:8px;margin-top:8px"><input id="aiQ" placeholder="Type your question... e.g. I have no Google profile, what to do?" onkeypress="if(event.key==='Enter')sendAI()"><button class="em" style="width:130px;margin:0" onclick="sendAI()">Ask AI</button></div>
+<p style="font-size:12px;color:#666">AI answers from your selected services + Total + SPDigitalJourney Rate Card 2027.</p>
+</div></div>
+<div class="card no-print"><h2>📄 Save Your Quote</h2>
+<button style="background:#0A1F44;color:#fff" onclick="window.print()">Download as PDF / Save Quote</button>
+<p style="font-size:13px;color:#666">Opens save dialog — choose "Save as PDF" to download your Quote, then send it on WhatsApp / Email.</p></div>
+<footer>SPDigitalJourney • Achit Nagar, Soladevanahalli, Bengaluru 560107 • Independent provider. Not affiliated with Google LLC.<br><a href="index.html">← Back to Main Website</a> | <a href="https://spdigitaljourney.com/">spdigitaljourney.com</a></footer>
 <script>
 const groups=[
 ["01 to 09 - PROFILE SETUP - ONE-TIME",[["Google ID New Setup",3500,"Complete GMB Setup"],["Google ID Correction",1999,"Phone, PIN, WhatsApp Correction"],["Google Services & Digital Catalogue",1500,"Services + Products Catalogue"],["WhatsApp Business Profile",2499,"Profile + Catalogue + Greeting"],["Facebook & Instagram ID Creation",1500,"New ID + WhatsApp Auto-Connect"],["YouTube Business Profile",1499,"ID + Social / GBP Connect"],["ChatGPT Business Profile Setup",2999,"AI Discovery Setup"],["Bing Places for Business",999,"From Rs 999 - Bing + Copilot"],["LinkedIn Profile & Business Page",1999,"From Rs 1999 - Profile + Page"]]],
@@ -64,4 +82,25 @@ function sendWA(){let n=phoneNum();let txt=encodeURIComponent(document.getElemen
 function sendEmail(){let em=document.getElementById('email').value;let biz=document.getElementById('biz').value||'Business';let sub=`SPDigitalJourney Quote - ${biz}`;window.location.href=`mailto:${em}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(document.getElementById('msg').innerText)}`}
 function copyMsg(){navigator.clipboard.writeText(document.getElementById('msg').innerText);alert('Message copied')}
 function resetAll(){items.forEach(x=>x.checked=false);document.querySelectorAll('#services input[type=checkbox]').forEach(c=>c.checked=false);document.getElementById('disc').value=0;document.getElementById('adv').value=0;calc()}
+
+function aiAnswer(q){
+ q=q.toLowerCase();
+ let sel=items.filter(x=>x.checked); let tot=calcTotal()-(parseInt(document.getElementById('disc').value)||0); let names=sel.map(x=>x.name).join(', ')||'no service yet';
+ if(q.includes('first')||q.includes('start')||q.includes('which')) return sel.length?`You selected: ${names}. Good start. If you have NO Google profile, first take Google ID New Setup Rs 3,500. If profile exists but wrong, first take Google ID Correction Rs 1,999 + WhatsApp Rs 2,499. Then add Catalogue Rs 1,500. That is the base — everything else builds on it.`:`If you have NO Google profile: Start with Google ID New Setup Rs 3,500. If profile exists but phone/PIN wrong: Start with Correction Rs 1,999. Then WhatsApp Rs 2,499 + Catalogue Rs 1,500. That is the correct order.`;
+ if(q.includes('cost')||q.includes('price')||q.includes('much')||q.includes('total')) return `Your selected services: ${names}. Total Agreed: Rs ${Math.max(0,tot).toLocaleString('en-IN')}. Advance / Balance is shown above. No extra charge without your approval. For exact quote, WhatsApp SPDigitalJourney on 77993 45794.`;
+ if(q.includes('pay later')||q.includes('later')||q.includes('emi')||q.includes('installment')) return `Pay Later means: Advance = Rs 0 now, Balance = Total, due by the Due Date you pick (default 7 days). You still confirm YES on WhatsApp / Email. Work starts after you confirm. Pay Now means Advance = Total now.`;
+ if(q.includes('360')) return `360° Tour: Customers walk inside your shop from Google Maps. Basic Rs 2,999 (small store), Medium Rs 4,999, Premium Rs 9,999 (Popular, large store), Deluxe Rs 14,999 (multi-store / 2 floors). Scanning + Editing + Publishing Live included.`;
+ if(q.includes('maintenance')) return `Maintenance Rs 999/month: Monthly Google Posts, Photo updates, Review Replies, Ranking Support, Profile Check. Google loves active profiles — this keeps you ranking every month.`;
+ if(q.includes('website')) return `Website From Rs 9,999: Dedicated GBP + Local SEO AI Website, Domain included, Call + WhatsApp + Maps buttons, Services + Photos + Reviews. Your own website, not just social media.`;
+ if(q.includes('ads')) return `Google Ads: Rs 400/day = Ad Budget Rs 300/day + Management Rs 100/day. Qty = Days. Example: 30 days = Rs 12,000. You get Ads Invoice + Performance Report every month.`;
+ if(q.includes('chatgpt')||q.includes('ai')) return `ChatGPT Profile Rs 2,999: AI Discovery Setup — so when customers ask AI "Best shop near me", your business appears. Includes Business Info, Services, Location, WhatsApp Connect.`;
+ if(q.includes('bing')) return `Bing Places From Rs 999: Bing Search + Maps + Copilot AI Visibility. Google + Bing = Double Reach. Don't miss Bing customers.`;
+ if(q.includes('linkedin')) return `LinkedIn From Rs 1,999: Personal Profile + Company Page, Banner, Headline, About, Services Keywords. Best for B2B, Corporate Clients, Bulk Orders.`;
+ if(q.includes('hello')||q.includes('hi')) return `Hi! Tell me your problem — e.g. "No Google profile", "Phone wrong", "No calls" — and I will tell you which service to take first + exact price.`;
+ return `Your selection: ${names}. Total: Rs ${Math.max(0,tot).toLocaleString('en-IN')}. Ask me: "Which service first?", "How much will it cost?", "What is Pay Later?", "What is 360 Tour?" — or WhatsApp SPDigitalJourney on 77993 45794 for FREE Audit.`;
+}
+function addMsg(txt,who){let d=document.createElement('div');d.className=who;d.innerHTML=(who==='ai-user'?'You: ':'<b>AI Assistant:</b> ')+txt;document.getElementById('aiMsgs').appendChild(d);document.getElementById('aiMsgs').scrollTop=9999}
+function sendAI(){let q=document.getElementById('aiQ').value.trim();if(!q)return;addMsg(q,'ai-user');document.getElementById('aiQ').value='';setTimeout(()=>addMsg(aiAnswer(q),'ai-bot'),300)}
+function askAI(q){document.getElementById('aiQ').value=q;sendAI()}
+
 </script></body></html>
