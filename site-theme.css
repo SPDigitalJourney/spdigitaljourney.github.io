@@ -1,0 +1,304 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --ink: #101d3a;
+  --ink2: #101d3a;
+  --muted: #59657a;
+  --muted2: #7c879c;
+  --paper: #f4f6fa;
+  --bg: #f4f6fa;
+  --bg2: #edf1f7;
+  --white: #fff;
+  --line: #dce2ec;
+  --border: #dce2ec;
+  --border2: #e8edf4;
+  --green: #153a78;
+  --green-dark: #081a45;
+  --green-light: #edf1f7;
+  --lime: #d6af55;
+  --soft: #edf1f7;
+  --blue: #153a78;
+  --blue2: #081a45;
+  --blue-light: #edf1f7;
+  --radius: 22px;
+  --radius-lg: 22px;
+  --radius-xl: 22px;
+  --shadow: 0 16px 48px rgba(16, 29, 58, .1);
+  --font-display: Manrope, "DM Sans", Arial, sans-serif;
+  --font-body: "DM Sans", Arial, sans-serif;
+}
+
+header small {
+  color: var(--muted) !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  font-family: "DM Sans", Arial, sans-serif !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+.brand-name,
+.nav-name {
+  font-family: Manrope, "DM Sans", Arial, sans-serif !important;
+}
+
+.brand img {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.nav-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.site-header,
+header:not(.site-footer) {
+  background: rgba(244, 246, 250, .96) !important;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+nav {
+  background: rgba(244, 246, 250, .96) !important;
+  color: var(--ink) !important;
+  border-bottom: 1px solid var(--line);
+}
+
+.status-bar {
+  background: #081a45 !important;
+}
+
+.sb-right {
+  color: #d6af55 !important;
+}
+
+.nav-name,
+.nav-link,
+.nav-links a,
+.nav-back {
+  color: var(--ink) !important;
+}
+
+.nav-name small {
+  color: var(--muted) !important;
+}
+
+.nav-links a:hover,
+.nav-links a.active,
+.nav-link:hover,
+.nav-back:hover {
+  color: #153a78 !important;
+}
+
+.nav-cta,
+.button:not(.light),
+.nav-cta:hover {
+  background: #153a78 !important;
+  color: #fff !important;
+  border-color: #153a78 !important;
+  border-radius: 999px;
+}
+
+.button.light {
+  background: #d6af55 !important;
+  color: var(--ink) !important;
+  border-color: #d6af55 !important;
+}
+
+.menu-button,
+.hamburger {
+  color: var(--ink) !important;
+  border-color: var(--line);
+}
+
+.hamburger span {
+  background: var(--ink) !important;
+}
+
+.mob-menu {
+  background: #081a45 !important;
+}
+
+.hero,
+.page-hero,
+.hero-section {
+  background: linear-gradient(145deg, #fff 0%, #edf1f7 100%) !important;
+  color: var(--ink) !important;
+  border-color: var(--line);
+}
+
+.hero h1,
+.page-hero h1,
+.hero-section h1,
+.hero h2,
+.page-hero h2 {
+  color: var(--ink) !important;
+}
+
+.hero h1 em,
+.page-hero h1 span,
+.hero h1 span {
+  color: #153a78 !important;
+}
+
+.hero p,
+.hero-sub,
+.page-hero p {
+  color: var(--muted) !important;
+}
+
+.hero-eyebrow,
+.hero-badge,
+.hero-chips .hchip {
+  background: #edf1f7 !important;
+  color: #153a78 !important;
+  border-color: var(--line) !important;
+}
+
+.eyebrow,
+.hero-eyebrow,
+.section-head .eyebrow,
+.hero-badge {
+  color: #153a78 !important;
+}
+
+.hero-dot,
+.sb-dot {
+  background: #d6af55 !important;
+}
+
+.cta-call,
+.cta-ghost,
+.button.outline {
+  background: #fff !important;
+  color: #153a78 !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px;
+}
+
+.cta-wa,
+.cta-green,
+.nav-cta,
+.btn-blue {
+  background: #153a78 !important;
+  color: #fff !important;
+  border-radius: 999px;
+}
+
+.method-card,
+.form-card,
+.audit-points,
+.trust-card,
+.how-card,
+.case-card,
+.track-card,
+.pillar-card,
+.ch-card,
+.tour-card,
+.policy-section,
+.summary-box,
+.quick-links,
+.proof-item,
+.what-item,
+.card,
+.svc-card,
+.stat-card {
+  background: #fff !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--shadow);
+}
+
+.case-quote,
+.cta-box,
+.gtrust,
+.review-showcase {
+  background: #081a45 !important;
+  color: #fff !important;
+}
+
+.case-media,
+.case-meta-list div,
+.pay label.active,
+.fc-badge {
+  background: #edf1f7 !important;
+  border-color: var(--line) !important;
+}
+
+.case-tag,
+.stat-pill,
+.filter-btn {
+  background: #fff !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: #153a78 !important;
+  border-color: #153a78 !important;
+  color: #fff !important;
+}
+
+.check,
+.case-meta-list strong,
+.method-label,
+.fc-badge {
+  color: #153a78 !important;
+}
+
+.site-footer,
+footer {
+  background: #081a45 !important;
+  color: #e8edf6 !important;
+}
+
+.site-footer a,
+footer a {
+  color: #e8edf6;
+}
+
+input,
+select,
+textarea {
+  border-color: var(--line) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #153a78 !important;
+  outline-color: #d6af55;
+}
+
+@media (max-width: 600px) {
+  .brand img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .nav-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nav-right .nav-link {
+    display: none;
+  }
+}
